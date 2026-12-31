@@ -89,10 +89,10 @@ git clone https://github.com/booltian/mobsmith "$HOME\.claude\skills\mobsmith"
 ## 🔎 Good to know
 
 - Made and tested on Windows 11. Nobody has tried it on a Mac or Linux yet
-- The files are made the same way as those of [Cozoa](https://github.com/booltian/cozoa), which run in the game. The two examples have only been rendered
+- Both examples run in Minecraft 26.3 with GeckoLib 5.5.7, with the files as they come out. One trap: when a clip plays over others, GeckoLib leaves out the resting turn of the bones in it. So the calf's flippers point up while it is happy, until your mod's code adds the turn back
 - It makes the files, not the mod: the Java code that puts a mob into the game is up to you, or to your AI
 - Mobs are built from cubes, as Minecraft's own are
-- The tool and its two examples were made with an AI, Claude. The checks come from making a mod with four creatures, where a person saw flickering eyes and feet in a ledge that Claude had missed
+- I made the tool and its two examples with an AI, Claude. The checks come from making a mod with four creatures, where I saw flickering eyes and feet in a ledge that Claude had missed
 
 ## 🙏 Built on
 
@@ -100,9 +100,9 @@ git clone https://github.com/booltian/mobsmith "$HOME\.claude\skills\mobsmith"
   window. It isn't part of this repository: the setup downloads a fixed version from its own page, and it runs as a program of its own
 - [Blockbench](https://www.blockbench.net) and [GeckoLib](https://github.com/bernie-g/geckolib), whose file formats these are
 
-**The idea for the scene comes from [moblab](https://github.com/killlilwinters/moblab) by killlilwinters.** We saw a picture there of a beetle that walks around a
+**The idea for the scene comes from [moblab](https://github.com/killlilwinters/moblab) by killlilwinters.** I saw a picture there of a beetle that walks around a
 tree to meet a hare, and adopted the idea because on an empty background you can't judge how big a mob is, how fast it walks, or whether its feet slide. In a scene
-you see all that without starting Minecraft. The code and the stages here are our own. moblab does more with scenes: several mobs at once, players, sound, and a window
+you see all that without starting Minecraft. The code and the stages here don't come from moblab. It does more with scenes: several mobs at once, players, sound, and a window
 where you turn the mob.
 
 Others work on the same idea, and one of them may fit you better: [pelamodeleitor](https://github.com/Pela-Factory/pelamodeleitor) (Python, repairs
