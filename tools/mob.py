@@ -4,11 +4,12 @@ python mob.py setup                      once: installs the Blockbench tool that
 python mob.py my_mob.py                  builds the mob, checks it, and renders pictures of every clip
 python mob.py my_mob.py walking          only the pictures of these clips
 python mob.py my_mob.py walking --gif    a moving picture of a clip
+python mob.py my_mob.py --scene          a moving picture of it walking through a small scene, at the speed that fits its feet
 python mob.py my_mob.py --quick          builds and checks, no pictures
 python mob.py my_mob.py --mod src/main/resources/assets/mymod      also copies the files to where GeckoLib 5 looks for them
 
 Everything goes into a folder beside my_mob.py: my_mob.bbmodel opens in Blockbench, the rest is for the game, look/ has the pictures.
-SKILL.md says what stands in my_mob.py. Sizes are in pixels, 16 to a block. A mob looks towards -z, its left is +x, and it stands on y = 0.
+SKILL.md says what stands in my_mob.py. Sizes are in pixels, 16 to a block. A mob looks towards -z, its right is +x, and it stands on y = 0.
 """
 import argparse, base64, importlib.util, io, json, math, random, shutil, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -23,13 +24,13 @@ __all__ = "math pair bones mix noise wave hold curve eased blink side turned ste
 # ---- shape
 
 def pair(name, bone, a, b, kind):
-    """The same cube on both sides, written for the left one: {} in the names becomes left or right."""
-    return [(name.format("left"), bone.format("left"), a, b, kind), (name.format("right"), bone.format("right"), (-b[0], *a[1:]), (-a[0], *b[1:]), kind)]
+    """The same cube on both sides, written for the right one (+x): {} in the names becomes left or right."""
+    return [(name.format("right"), bone.format("right"), a, b, kind), (name.format("left"), bone.format("left"), (-b[0], *a[1:]), (-a[0], *b[1:]), kind)]
 
 
 def bones(name, parent, at):
-    """The same bone on both sides."""
-    return [(name.format(s), parent.format(s), (k * at[0], *at[1:])) for s, k in (("left", 1), ("right", -1))]
+    """The same bone on both sides, written for the right one."""
+    return [(name.format(s), parent.format(s), (k * at[0], *at[1:])) for s, k in (("right", 1), ("left", -1))]
 
 
 # ---- paint
@@ -102,7 +103,7 @@ def step(cubes, bone, at, stride, lift, tilt, late=0., stance=.55, steps=20):
 
 # ---- building
 
-def build_faces(cubes, paint):
+def build_faces(cubes, paint, most=512):
     """One patch of texture for every face, packed in rows, on the smallest square that has room. Each has a rim of its own colours: the game sometimes reads a hair past the edge, and a neighbour would show there as a thin line."""
     todo = []
     for name, _, a, b, kind in cubes:
@@ -114,7 +115,7 @@ def build_faces(cubes, paint):
             w, h = math.ceil(w), math.ceil(h)
             todo.append((h, w, name, face, {(i, j): paint(kind, face, at(i + .5, j + .5), i, j, w, h) for i in range(w) for j in range(h)}))
     todo.sort(key=lambda t: (-t[0], -t[1]))
-    for size in (32, 64, 128, 256, 512):
+    for size in (s for s in (32, 64, 128, 256, 512, 1024) if s <= most):
         image, faces, x, y, row = Image.new("RGBA", (size, size)), {}, 0, 0, 0
         for h, w, name, face, pixels in todo:
             if x + w + 2 > size:
@@ -131,7 +132,7 @@ def build_faces(cubes, paint):
             x += w + 2
         else:
             return image, faces
-    sys.exit("The mob is too big for a texture of 512 x 512 pixels: make it smaller or use fewer cubes")
+    sys.exit(f"This is too big for a texture of {most} x {most} pixels: make the mob smaller or use fewer cubes")
 
 
 def glowmask(image, faces, cubes, glows):
@@ -174,6 +175,14 @@ def spelling(mob):
         sys.exit("\n".join(wrong))
 
 
+def write(b, mob, cubes, image, faces):
+    file = f"{mob.NAME}.bbmodel"
+    b("bbmodel_create", file=file, format="bedrock", name=mob.NAME, box_uv=False, resolution={"width": image.width, "height": image.height}, overwrite=True)
+    todo = operations(mob, cubes, image, faces)
+    for i in range(0, len(todo), 500):                                         # it takes 500 at a time
+        b("bbmodel_edit", file=file, operations=todo[i:i + 500])
+
+
 def build(b, mob, out):
     """Writes the model, its texture and its clips. False if a check found something that is surely wrong."""
     file, exports = f"{mob.NAME}.bbmodel", {"geometry": f"{mob.NAME}.geo.json", "animation": f"{mob.NAME}.animation.json"}
@@ -182,10 +191,7 @@ def build(b, mob, out):
     image.save(out / f"{mob.NAME}.png")
     if getattr(mob, "GLOWS", ()):
         glowmask(image, faces, cubes, mob.GLOWS).save(out / f"{mob.NAME}_glowmask.png")
-    b("bbmodel_create", file=file, format="bedrock", name=mob.NAME, box_uv=False, resolution={"width": image.width, "height": image.height}, overwrite=True)
-    todo = operations(mob, cubes, image, faces)
-    for i in range(0, len(todo), 500):                                         # it takes 500 at a time
-        b("bbmodel_edit", file=file, operations=todo[i:i + 500])
+    write(b, mob, cubes, image, faces)
     b("bbmodel_export_bedrock_geometry", file=file, output=exports["geometry"], identifier=f"geometry.{mob.NAME}", overwrite=True)
     b("bbmodel_export_bedrock_animation", file=file, output=exports["animation"], overwrite=True)
     print(f"{mob.NAME}: {len(cubes)} cubes, {len(mob.BONES)} bones, texture {image.width} x {image.height}, clips: {', '.join(mob.CLIPS)}")
@@ -197,9 +203,9 @@ def build(b, mob, out):
 
 
 def shoot(b, mob, out, name, size, **view):
-    b("bbmodel_render", file=f"{mob.NAME}.bbmodel", lighting="studio", output=f"look/{name}-part.png", overwrite=True, width=size, height=size, **view)
+    b("bbmodel_render", **{"file": f"{mob.NAME}.bbmodel", "lighting": "studio", "output": f"look/{name}-part.png", "overwrite": True, "width": size, "height": size, **view})
     with Image.open(out / f"look/{name}-part.png") as im:
-        return im.convert("RGB")
+        return im.convert("RGBA" if view.get("transparent") else "RGB")
 
 
 def sheet(pictures, columns):
@@ -249,6 +255,7 @@ def main():
     ask.add_argument("file", type=Path)
     ask.add_argument("clips", nargs="*")
     ask.add_argument("--gif", action="store_true")
+    ask.add_argument("--scene", action="store_true")
     ask.add_argument("--quick", action="store_true")
     ask.add_argument("--mod", type=Path)
     args = ask.parse_args()
@@ -262,7 +269,10 @@ def main():
     out.mkdir(exist_ok=True)
     with blockbench.Blockbench(out) as b:
         fine = build(b, mob, out)
-    if not args.quick:
+    if args.scene:
+        import scene
+        scene.film(mob, out, *args.clips[:1])
+    elif not args.quick:
         look(mob, out, args.clips, args.gif)
     if args.mod:
         install(mob, out, args.mod)

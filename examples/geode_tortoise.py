@@ -62,7 +62,7 @@ ON_TOP = ["happy"]                                                              
 
 # ---- animations: clip -> (seconds, {(bone, "position" | "rotation" | "scale"): {axis: keys}})
 STRIDE, STANCE, LENGTH = 4.5, .7, 1.6                                                  # walks 4.5 / (.7 * 1.6) = 4 pixels per second, a quarter of a block
-FEET = {"front_left": 0, "back_right": .15, "front_right": .5, "back_left": .65}       # who steps when
+FEET = {"front_right": 0, "back_left": .15, "front_left": .5, "back_right": .65}       # who steps when
 JOINT = {name: at for name, _, at, *_ in BONES}
 
 CLIPS = {
