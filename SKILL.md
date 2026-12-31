@@ -75,6 +75,20 @@ A rotation of more than 0 lifts the front (axis 0), turns the front to its left 
 - **Nothing starts at the same moment.** Give ears, tail and head the same wave as the body, a bit later (`late`).
 - A breathing body lifts what hangs on it: hang the feet on `root`, not on `body`.
 - Loops must end where they began. A clip that plays once and on top of others begins and ends at rest.
+- **GeckoLib drops resting turns** while a clip plays over others (`additiveAnimations()`, seen in 5.5.7): every bone with a track in that clip loses its resting turn from `BONES`,
+  even if the track only shifts or scales it. Leave such bones out of the `ON_TOP` clips, or let the mod's renderer put the turn back, only while the clip plays. The lighthouse calf's flippers
+  need this when it is happy:
+  ```java
+  @Override
+  public void adjustModelBonesForRender(RenderPassInfo<LivingEntityRenderState> pass, BoneSnapshots bones) {
+      for (ControllerState clip : pass.getGeckolibData(DataTickets.ANIMATION_CONTROLLER_STATES)) {
+          if (!clip.additive()) continue;
+          for (BoneAnimation part : clip.animationPoint().animation().boneAnimations())
+              bones.ifPresent(part.boneName(), bone -> bone.setRotation(bone.getRotX() + bone.getBone().baseRotX(),
+                      bone.getRotY() + bone.getBone().baseRotY(), bone.getRotZ() + bone.getBone().baseRotZ()));
+      }
+  }
+  ```
 - Keys at uneven distances swing past their values in the game: use `eased`.
 - **Blinking**: lids as big as the eyes, inside them, kind `"lid"`, on bones `lid_left` and `lid_right` with the joint in the middle of the eye. Then `**blink(.48)` in a clip: at that moment the sheet of pictures shows the closed eyes.
 - **Swimmers and flyers** have no foot that shows their speed: write `SPEED`. `examples/lighthouse_calf.py` is one.

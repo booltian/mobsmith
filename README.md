@@ -89,7 +89,7 @@ git clone https://github.com/booltian/mobsmith "$HOME\.claude\skills\mobsmith"
 ## 🔎 Good to know
 
 - Made and tested on Windows 11. Nobody has tried it on a Mac or Linux yet
-- Both examples run in Minecraft 26.3 with GeckoLib 5.5.7, with the files as they come out. One trap: when a clip plays over others, GeckoLib leaves out the resting turn of the bones in it. So the calf's flippers point up while it is happy, until your mod's code adds the turn back
+- Both examples run in Minecraft 26.3 with GeckoLib 5.5.7, with the files as they come out. One trap: when a clip plays over others, GeckoLib leaves out the resting turn of the bones in it. So the calf's flippers point up while it is happy, until your mod's code adds the turn back. [`SKILL.md`](SKILL.md) says how
 - It makes the files, not the mod: the Java code that puts a mob into the game is up to you, or to your AI
 - Mobs are built from cubes, as Minecraft's own are
 - I made the tool and its two examples with an AI, Claude. The checks come from making a mod with four creatures, where I saw flickering eyes and feet in a ledge that Claude had missed

@@ -154,7 +154,7 @@ def operations(mob, cubes, image, faces):
     ops += [{"op": "add_group", "name": n, "parent": parent, "origin": at, "rotation": turn[0] if turn else (0, 0, 0)} for n, parent, at, *turn in mob.BONES]
     ops += [{"op": "add_cube", "name": f"{n}_cube", "parent": bone, "from": a, "to": b, "origin": a, "box_uv": False, "faces": faces[n]} for n, bone, a, b, _ in cubes]
     for clip, (length, tracks, *once) in mob.CLIPS.items():
-        ops.append({"op": "add_animation", "name": clip, "length": length, "loop": once[0] if once else "loop"})
+        ops.append({"op": "add_animation", "name": clip, "length": length, "loop": once[0] if once else "loop", "snapping": 100})      # the export rounds key times to this grid; without it, to 24 a second
         for (bone, channel), axes in tracks.items():
             # one key holds all three axes, so an axis without a key of its own there gets the value it has at that moment
             values = {round(t * length, 4): [round(curve(axes[axis], t), 3) if axis in axes else int(channel == "scale") for axis in range(3)] for t in sorted({t for ks in axes.values() for t, _ in ks})}
