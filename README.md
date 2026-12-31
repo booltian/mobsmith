@@ -53,6 +53,20 @@ python -m pip install pillow numpy
 python tools/mob.py setup
 ```
 
+On Linux, Python needs a virtual environment for this. Node.js from `apt` is often too old, so take it from [nodejs.org](https://nodejs.org/en/download). Then, on Ubuntu:
+
+```bash
+sudo apt install git python3-venv
+git clone https://github.com/booltian/mobsmith
+cd mobsmith
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install pillow numpy
+python tools/mob.py setup
+```
+
+In every new terminal, run `. .venv/bin/activate` in this folder first.
+
 ## 🐢 Make a mob
 
 Build the example first:
@@ -88,7 +102,7 @@ git clone https://github.com/booltian/mobsmith "$HOME\.claude\skills\mobsmith"
 
 ## 🔎 Good to know
 
-- Made and tested on Windows 11. Nobody has tried it on a Mac or Linux yet
+- Made on Windows 11, and also tried on a laptop with Ubuntu 26.04. Nobody has tried it on a Mac yet
 - Both examples run in Minecraft 26.3 with GeckoLib 5.5.7, with the files as they come out. One trap: when a clip plays over others, GeckoLib leaves out the resting turn of the bones in it. So the calf's flippers point up while it is happy, until your mod's code adds the turn back. [`SKILL.md`](SKILL.md) says how
 - It makes the files, not the mod: the Java code that puts a mob into the game is up to you, or to your AI
 - Mobs are built from cubes, as Minecraft's own are

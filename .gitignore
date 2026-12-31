@@ -1,4 +1,5 @@
 tools/node_modules/
 tools/render/
 __pycache__/
+.venv/
 examples/*/

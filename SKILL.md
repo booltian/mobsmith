@@ -12,7 +12,7 @@ pictures that you look at. The user says what the mob should be and looks at res
 
 ## Once per computer
 
-1. It needs Python 3.10 or newer with Pillow and numpy (`python -m pip install pillow numpy`), and Node.js 23.6 or newer.
+1. It needs Python 3.10 or newer with Pillow and numpy (`python -m pip install pillow numpy`; on Linux in a virtual environment, as in the readme), and Node.js 23.6 or newer.
 2. Tell the user that about 320 MB get downloaded into this skill's folder, and ask. Then `python tools/mob.py setup`. The first picture downloads the renderer.
 3. `python tools/test.py` must say "all good", and `python tools/mob.py examples/geode_tortoise.py` must find nothing.
 

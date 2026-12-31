@@ -13,7 +13,8 @@ BUN, SERVER = HERE / "node_modules/bun/bin/bun.exe", HERE / "node_modules/blockb
 def setup():
     """Installs what package-lock.json names, always the same version."""
     npm = shutil.which("npm") or sys.exit("Node.js is missing (23.6 or newer): https://nodejs.org")
-    subprocess.run([npm, "ci"], cwd=HERE, check=True)
+    # npm 12 refuses packages from GitHub and their install scripts unless asked: --allow-git here, allowScripts in package.json
+    subprocess.run([npm, "ci", "--allow-git=all"], cwd=HERE, check=True)
 
 
 class Blockbench:

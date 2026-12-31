@@ -1,1 +1,1 @@
-{"name":"mob-tools","private":true,"dependencies":{"blockbench-mcp":"github:jasonjgardner/blockbench-mcp-plugin#dcf7fffce2a7a827f6f5f6455b3e8b0287e9e64c"}}
+{"name":"mob-tools","private":true,"dependencies":{"blockbench-mcp":"github:jasonjgardner/blockbench-mcp-plugin#dcf7fffce2a7a827f6f5f6455b3e8b0287e9e64c"},"allowScripts":{"bun@1.5.0":true}}
