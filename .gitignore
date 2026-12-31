@@ -1,0 +1,4 @@
+tools/node_modules/
+tools/render/
+__pycache__/
+examples/geode_tortoise/
