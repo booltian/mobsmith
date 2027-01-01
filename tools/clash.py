@@ -3,7 +3,7 @@
 flicker   two surfaces in the same place that face the same way (the game can't decide which one to draw)
 through   a moving part that enters a part it doesn't touch at rest, such as a foot in a shell
 
-It also tries what the game puts on top of a clip: the head turned towards a player (LOOK in the mob's file) and clips that play over others (ON_TOP).
+It also tries what the game puts on top of a clip: the head turned toward a player (LOOK in the mob's file) and clips that play over others (ON_TOP).
 """
 import collections, itertools
 

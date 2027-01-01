@@ -24,7 +24,7 @@ GLOWS = ["crystals", "crystal_1", "crystal_2", "crystal_3", "crystal_4"]
 
 
 def paint(kind, face, p, u, v, w, h):
-    """The colour at the point p of a cube. u, v count pixels from the top left of a face of w x h. None is see-through."""
+    """The color at the point p of a cube. u, v count pixels from the top left of a face of w x h. None is see-through."""
     x, y, z = p
     n = noise(x, y, z)
     if kind in ("skin", "leg", "face", "lid"):

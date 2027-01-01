@@ -121,7 +121,7 @@ def paint(kind, face, p, u, v, w, h):
 
 
 def stage(mob, low, high, way, water):
-    """Bones, cubes and what sways. low and high are the corners of the room the mob needs at its start, it walks towards -z. The camera looks from +x and -z."""
+    """Bones, cubes and what sways. low and high are the corners of the room the mob needs at its start, it walks toward -z. The camera looks from +x and -z."""
     r = random.Random(mob.NAME)                                                    # every mob gets a stage of its own, and always the same one
     half = math.ceil(max(-low[0], high[0])) + 4                           # of the path
     front, back = math.floor(low[2] - way) - 10, math.ceil(high[2]) + 6
@@ -179,7 +179,7 @@ def stage(mob, low, high, way, water):
 # ---- the film
 
 def as_gif(pictures, file):
-    """A GIF has 256 colours: the same ones in every frame, or still parts would shimmer. A frequent shade counts more, but not in full, or the sky would leave none for the mob."""
+    """A GIF has 256 colors: the same ones in every frame, or still parts would shimmer. A frequent shade counts more, but not in full, or the sky would leave none for the mob."""
     shades, often = np.unique(np.concatenate([np.asarray(im).reshape(-1, 3) // 4 * 4 + 2 for im in pictures[::8]]), axis=0, return_counts=True)
     colours = Image.fromarray(np.repeat(shades, np.ceil(often ** .7).astype(int), axis=0)[None].astype("uint8")).quantize(256)
     first, *rest = [im.quantize(palette=colours, dither=Image.Dither.NONE) for im in pictures]

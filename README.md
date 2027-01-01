@@ -123,7 +123,7 @@ Others work on the same idea, and one of them may fit you better: [pelamodeleito
 overlaps), [bbmodel-maker](https://github.com/Kizunad/bbmodel-maker) (Python, GeckoLib), [si-mob](https://github.com/Grokeador/si-mob) (a Claude skill
 for Bedrock) and [moblab](https://github.com/killlilwinters/moblab) (shows and checks finished GeckoLib mobs).
 
-## Licence
+## License
 
 [MIT](LICENSE). The mobs you make with it are yours.
 

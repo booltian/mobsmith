@@ -9,7 +9,7 @@ python mob.py my_mob.py --quick          builds and checks, no pictures
 python mob.py my_mob.py --mod src/main/resources/assets/mymod      also copies the files to where GeckoLib 5 looks for them
 
 Everything goes into a folder beside my_mob.py: my_mob.bbmodel opens in Blockbench, the rest is for the game, look/ has the pictures.
-SKILL.md says what stands in my_mob.py. Sizes are in pixels, 16 to a block. A mob looks towards -z, its right is +x, and it stands on y = 0.
+SKILL.md says what stands in my_mob.py. Sizes are in pixels, 16 to a block. A mob looks toward -z, its right is +x, and it stands on y = 0.
 """
 import argparse, base64, importlib.util, io, json, math, random, shutil, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -36,7 +36,7 @@ def bones(name, parent, at):
 # ---- paint
 
 def mix(a, b, k):
-    """A colour between a (k = 0) and b (k = 1)."""
+    """A color between a (k = 0) and b (k = 1)."""
     return tuple(a[i] + (b[i] - a[i]) * max(0, min(1, k)) for i in range(3))
 
 
@@ -104,7 +104,7 @@ def step(cubes, bone, at, stride, lift, tilt, late=0., stance=.55, steps=20):
 # ---- building
 
 def build_faces(cubes, paint, most=512):
-    """One patch of texture for every face, packed in rows, on the smallest square that has room. Each has a rim of its own colours: the game sometimes reads a hair past the edge, and a neighbour would show there as a thin line."""
+    """One patch of texture for every face, packed in rows, on the smallest square that has room. Each has a rim of its own colors: the game sometimes reads a hair past the edge, and a neighbor would show there as a thin line."""
     todo = []
     for name, _, a, b, kind in cubes:
         (x0, y0, z0), (x1, y1, z1) = a, b

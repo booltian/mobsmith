@@ -23,7 +23,7 @@ pictures that you look at. The user says what the mob should be and looks at res
 2. **Copy the shape of `examples/geode_tortoise.py`** into `<name>.py` in the user's folder. First only `idle`, then the rest.
 3. **Build it**: `python <skill>/tools/mob.py <name>.py`. Around 15 seconds. Fix what it finds, in this order: spelling, `validate`, `clash`.
 4. **Look at the pictures** in `<name>/look/`, all of them, every time. The checks don't see ugly. Ask yourself: do I know at once what it is? Has it one clear outline? Are the eyes easy
-   to find? Is anything a single flat colour? Does a line or gap show where two parts meet?
+   to find? Is anything a single flat color? Does a line or gap show where two parts meet?
 5. **See it in its scene**: `<name>.py --scene`, about 35 seconds. It walks along a path at the speed that fits its feet, beside a post with a mark at every block. Look at `look/scene.png`: is it as big as
    it should be? Does the pace suit it?
 6. **Show the user** the picture of the mob at rest before you animate much, and `look/scene.gif` before you call it done. A single clip up close: `walking --gif`.
@@ -33,21 +33,21 @@ Say honestly what you haven't seen: a rendered picture isn't the game.
 
 ## What stands in the file
 
-Pixels, 16 to a block. The mob looks towards **-z**, its right is **+x**, it stands on **y = 0**. `NAME`, `BONES`, `CUBES`, `paint` and `CLIPS` are needed, the rest can be left out.
+Pixels, 16 to a block. The mob looks toward **-z**, its right is **+x**, it stands on **y = 0**. `NAME`, `BONES`, `CUBES`, `paint` and `CLIPS` are needed, the rest can be left out.
 
 | Name | What it is |
 |---|---|
 | `NAME` | Small letters and `_`. All files get this name |
 | `BONES` | `(name, parent, joint)` and maybe a resting turn in degrees. Parents first. `*bones("leg_{}", "body", (5, 5, 0))` makes right and left. With a resting turn, write both by hand |
 | `CUBES` | `(name, bone, from, to, kind)`. `*pair(...)` makes both sides from the right one. `kind` is any word that your `paint` knows |
-| `paint(kind, face, p, u, v, w, h)` | The colour of one pixel: `p` is the point on the mob, `u, v` count from the top left of a face of `w` x `h`. `face` is north (its front), south, east, west, up or down. `None` is see-through |
+| `paint(kind, face, p, u, v, w, h)` | The color of one pixel: `p` is the point on the mob, `u, v` count from the top left of a face of `w` x `h`. `face` is north (its front), south, east, west, up or down. `None` is see-through |
 | `CLIPS` | `{clip: (seconds, {(bone, channel): {axis: keys}})}`, with a third part `"once"` if it doesn't loop. Channels: `position`, `rotation`, `scale`; axes 0, 1, 2; keys are `(part of the clip from 0 to 1, value)` |
 | `GLOWS` | Bones or cubes that shine in the dark: they go into the glow texture |
 | `LOOK` | How far the head turns to a player, `(to the side, up)`. The check tries it on top of every clip. Turns the bone `head`; for a neck or eyestalks that turn along, write `head_turned(side, up)` that returns tracks |
 | `SPEED`, `WATER` | For `--scene`: how fast it moves, in blocks per second, if no foot on the ground shows it; `True` puts everything under water, and it moves with the clip `swimming` |
 | `ON_TOP`, `ALONE` | Clips that play over the others, such as being happy; clips during which the head doesn't turn, such as sleeping |
 
-Helpers from `mob.py`: `mix`, `noise` (colours), `wave`, `hold`, `curve`, `eased`, `blink`, `step` (movement). Each says in its first line what it does.
+Helpers from `mob.py`: `mix`, `noise` (colors), `wave`, `hold`, `curve`, `eased`, `blink`, `step` (movement). Each says in its first line what it does.
 
 A rotation of more than 0 lifts the front (axis 0), turns the front to its left (axis 1), or lifts its right side (axis 2).
 
@@ -62,8 +62,8 @@ A rotation of more than 0 lifts the front (axis 0), turns the front to its left 
 ## What makes it look right
 
 - **Outline first**: one big shape, one odd thing on it. 15 to 40 cubes are plenty. Nothing thinner than one pixel.
-- **Colour**: every material needs at least two shades mixed by `noise`, lighter on top, and a few spots of a third one. A flat face looks unfinished.
-- **Eyes**: they carry the character. At least 2 x 2, dark, with one light pixel towards the top, standing out of the head by half a pixel. Cheeks and a small mouth help.
+- **Color**: every material needs at least two shades mixed by `noise`, lighter on top, and a few spots of a third one. A flat face looks unfinished.
+- **Eyes**: they carry the character. At least 2 x 2, dark, with one light pixel toward the top, standing out of the head by half a pixel. Cheeks and a small mouth help.
 - **Joints**: put parts one to three pixels into each other, or a gap opens when they move. A leg turns around its top, a head around the point where it meets the neck.
 - **Undersides** are drawn much darker than tops: a dark underside behind a light edge shows as a line. Paint it lighter or make it `None`.
 - **See-through edges**: where a ragged edge (moss, hair) has a gap, the underside of the same cube shows. Make that underside `None`.
